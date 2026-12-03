@@ -1,0 +1,29 @@
+services:
+  cartifyapp:
+    container_name: cartify
+    image: cartify:1.0.0
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: "postgres://postgres:postgresaja@db:5432/postgresdb?sslmode=disable"
+    ports:
+      - "8000:8080"
+    depends_on:
+      - db
+    restart: on-failure
+
+  db:
+    container_name: db
+    image: postgres:17
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgresaja
+      - POSTGRES_DB=postgresdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}
