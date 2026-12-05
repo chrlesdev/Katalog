@@ -1,4 +1,4 @@
-FROM golang:1.27.
+FROM golang:1.27.3
 WORKDIR /app
 COPY . .
 
@@ -6,8 +6,8 @@ COPY . .
 RUN go get -d -v ./...
 
 # build the app
-RUN go build -o api .
+RUN go build -o api ./cmd
 
-EXPOSE 8000 
+EXPOSE 8080 
 
 CMD ["./api"]
