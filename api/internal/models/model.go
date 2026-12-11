@@ -95,7 +95,7 @@ func (w *Wallet) BeforeCreate(tx *gorm.DB) (err error) {
 }
 
 
-// Create User Seed Data
+//  Seed Data
 
 func CreateUser (db *gorm.DB	) {
 
@@ -163,7 +163,9 @@ func CreateUser (db *gorm.DB	) {
 
 
 
+	
 	result := db.WithContext(ctx).Create(&users)
+	
 	
 	if result.Error != nil {
 		panic(result.Error)

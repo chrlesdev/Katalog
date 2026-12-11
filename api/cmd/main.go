@@ -1,6 +1,7 @@
 package main
 
 import (
+	"api/internal/controller"
 	"api/internal/models"
 	"fmt"
 	"log"
@@ -33,13 +34,20 @@ func main () {
 	)
 
 	models.CreateUser(db)
+
+	
 	//Set Up Router
+
 	router := gin.Default()
+
 	router.GET("/", func(c *gin.Context) {
 		c.JSON(200, gin.H{
 			"message": "✅ Welcome to Katalog Backend Server!",
 		})
 	})
+
+
+	router.POST("/user/createUser", controller.UserCreate)
 
 	// Server Run
 

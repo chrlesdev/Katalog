@@ -1,29 +1,37 @@
 services:
-  cartifyapp:
-    container_name: cartify
-    image: cartify:1.0.0
+  katalogapp:
+    container_name: katalog
+    image: katalog:1.0.0
     build:
       context: ./backend
       dockerfile: Dockerfile
     environment:
-      DATABASE_URL: "postgres://postgres:postgresaja@db:5432/postgresdb?sslmode=disable"
+      DATABASE_URL: "postgres://postgres:postgresaja@db:5432/katalogdb?sslmode=disable"
     ports:
       - "8000:8080"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+
     restart: on-failure
 
   db:
-    container_name: db
+    container_name: katalogdbs
     image: postgres:17
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgresaja
-      - POSTGRES_DB=postgresdb
+      - POSTGRES_DB=katalogdb
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d katalogdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
 volumes:
   pgdata: {}
