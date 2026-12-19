@@ -3,7 +3,7 @@ services:
     container_name: katalog
     image: katalog:1.0.0
     build:
-      context: ./backend
+      context: ./api
       dockerfile: Dockerfile
     environment:
       DATABASE_URL: "postgres://postgres:postgresaja@db:5432/katalogdb?sslmode=disable"

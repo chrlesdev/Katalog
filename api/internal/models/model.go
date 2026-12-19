@@ -164,12 +164,17 @@ func CreateUser (db *gorm.DB	) {
 
 
 	
-	result := db.WithContext(ctx).Create(&users)
-	
-	
-	if result.Error != nil {
+	for _, u := range users{
+		record := u
+		result:= db.WithContext(ctx).Where("email = ?", u.Email).FirstOrCreate(&record)
+
+		if result.Error != nil {
 		panic(result.Error)
 	}
+
+	}
+	
+
 
 	fmt.Printf("User Seed Created ✅")
 }
